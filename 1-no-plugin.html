@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>1번: 적용 전 (No Plugin)</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #e5e5e5;
+      font-family: 'Pretendard', sans-serif;
+    }
+
+    .screen {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    /* ── 모든 요소가 absolute ── */
+
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 375px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 0 21px;
+    }
+
+    .status-bar__time {
+      font-family: 'SF Pro Text', -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.28px;
+    }
+
+    .top-nav {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      width: 375px;
+      height: 44px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-nav__back {
+      position: absolute;
+      left: 16px;
+      cursor: pointer;
+    }
+
+    .top-nav__title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 20px;
+      color: #2f3438;
+      letter-spacing: -0.3px;
+    }
+
+    .top-nav__right {
+      position: absolute;
+      right: 16px;
+      display: flex;
+      gap: 14px;
+    }
+
+    .greeting {
+      position: absolute;
+      top: 130px;
+      left: 23px;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 32px;
+      color: #141414;
+      letter-spacing: -0.3px;
+    }
+
+    .chip {
+      position: absolute;
+      left: 21px;
+      height: 44px;
+      background: #f0f8fc;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      padding: 10px 16px 10px 12px;
+      gap: 6px;
+    }
+
+    .chip--1 { top: 206px; }
+    .chip--2 { top: 258px; }
+    .chip--3 { top: 310px; }
+
+    .chip__text {
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 24px;
+      color: #141414;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .chip__icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .input-area {
+      position: absolute;
+      top: 458px;
+      left: 0;
+      width: 375px;
+      display: flex;
+      justify-content: center;
+      padding: 8px 0;
+      background: #fff;
+    }
+
+    .input-field {
+      width: 343px;
+      height: 44px;
+      background: #f5f5f5;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .input-field__cursor {
+      width: 1px;
+      height: 22px;
+      background: #00a1ff;
+      margin-right: 8px;
+    }
+
+    .input-field__placeholder {
+      font-size: 15px;
+      color: #8c8c8c;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .bg-image {
+      position: absolute;
+      top: 518px;
+      left: 0;
+      width: 375px;
+      height: 293px;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f0f8fc 0%, #e8f4fd 50%, #d4ecfb 100%);
+    }
+
+    .home-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 375px;
+      height: 34px;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 8px;
+    }
+
+    .home-indicator__bar {
+      width: 134px;
+      height: 5px;
+      background: #000;
+      border-radius: 100px;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <!-- Status Bar - absolute top:0 -->
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div style="width:68px; height:50px;"></div>
+    </div>
+
+    <!-- Top Navigation - absolute top:50 -->
+    <div class="top-nav">
+      <div class="top-nav__back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 19l-7-7 7-7" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="top-nav__title">오늘의집 AI</span>
+      <div class="top-nav__right">
+        <div style="width:24px;height:24px;"></div>
+        <div style="width:24px;height:24px;"></div>
+      </div>
+    </div>
+
+    <!-- 인사말 - absolute top:130 -->
+    <div class="greeting">
+      <p>안녕하세요.</p>
+      <p>무엇을 도와드릴까요?</p>
+    </div>
+
+    <!-- 칩 1 - absolute top:206 -->
+    <div class="chip chip--1">
+      <svg class="chip__icon" viewBox="0 0 18 18" fill="none">
+        <circle cx="8" cy="8" r="5.5" stroke="#00a1ff" stroke-width="1.5"/>
+        <line x1="12.5" y1="12.5" x2="16" y2="16" stroke="#00a1ff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="chip__text">너비 800이상 1200 이하 책상 찾아줘</span>
+    </div>
+
+    <!-- 칩 2 - absolute top:258 -->
+    <div class="chip chip--2">
+      <svg class="chip__icon" viewBox="0 0 18 18" fill="none">
+        <circle cx="8" cy="8" r="5.5" stroke="#00a1ff" stroke-width="1.5"/>
+        <line x1="12.5" y1="12.5" x2="16" y2="16" stroke="#00a1ff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="chip__text">12평대 화이트 인테리어에 맞는 소파</span>
+    </div>
+
+    <!-- 칩 3 - absolute top:310 -->
+    <div class="chip chip--3">
+      <svg class="chip__icon" viewBox="0 0 18 18" fill="none">
+        <circle cx="8" cy="8" r="5.5" stroke="#00a1ff" stroke-width="1.5"/>
+        <line x1="12.5" y1="12.5" x2="16" y2="16" stroke="#00a1ff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="chip__text">수납장 추천해줘</span>
+    </div>
+
+    <!-- 입력 필드 - absolute top:458 -->
+    <div class="input-area">
+      <div class="input-field">
+        <div class="input-field__cursor"></div>
+        <span class="input-field__placeholder">무엇이든 물어보세요</span>
+      </div>
+    </div>
+
+    <!-- 배경 이미지 영역 - absolute top:518 -->
+    <div class="bg-image"></div>
+
+    <!-- Home Indicator - absolute bottom:0 -->
+    <div class="home-indicator">
+      <div class="home-indicator__bar"></div>
+    </div>
+  </div>
+</body>
+</html>

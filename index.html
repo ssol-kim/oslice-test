@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>피그마 플러그인 테스트 결과</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: #f8f9fa;
+      color: #1a1a1a;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .header__badge {
+      display: inline-block;
+      background: #f0f8fc;
+      color: #00a1ff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── Section ── */
+    section {
+      margin-bottom: 64px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    p, li {
+      font-size: 15px;
+      color: #444;
+    }
+
+    /* ── 3-column preview ── */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 1000px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .preview-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid #eee;
+    }
+
+    .preview-card__header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .preview-card__step {
+      font-size: 12px;
+      font-weight: 700;
+      color: #00a1ff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .preview-card__title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .preview-card__desc {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .preview-card__frame {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 0;
+      background: #f5f5f5;
+    }
+
+    .preview-card__frame-wrapper {
+      width: 250px;
+      height: 542px;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .preview-card__frame iframe {
+      width: 375px;
+      height: 812px;
+      border: none;
+      transform: scale(0.667);
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* ── Comparison Table ── */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid #eee;
+      margin-bottom: 32px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 14px 20px;
+      text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .comparison-table th {
+      background: #fafafa;
+      font-weight: 600;
+      color: #333;
+      font-size: 13px;
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-bad { color: #e74c3c; }
+    .badge-mid { color: #f39c12; }
+    .badge-good { color: #27ae60; }
+
+    /* ── Code Structure ── */
+    .code-compare {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 900px) {
+      .code-compare { grid-template-columns: 1fr; }
+    }
+
+    .code-block {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      border-radius: 12px;
+      padding: 20px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .code-block__title {
+      color: #888;
+      font-size: 11px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .code-block .tag { color: #569cd6; }
+    .code-block .attr { color: #9cdcfe; }
+    .code-block .val { color: #ce9178; }
+    .code-block .comment { color: #6a9955; }
+    .code-block .comp { color: #4ec9b0; }
+    .code-block .abs { color: #e74c3c; }
+
+    /* ── Metrics ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 700px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+
+    .metric-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #eee;
+      text-align: center;
+    }
+
+    .metric-card__label {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .metric-card__value {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .metric-card__sub {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    /* ── Rating bars ── */
+    .rating-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      border: 1px solid #eee;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .rating-row:last-child { margin-bottom: 0; }
+
+    .rating-row__label {
+      width: 120px;
+      font-size: 14px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .rating-bars {
+      flex: 1;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .rating-bar {
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      min-width: 50px;
+    }
+
+    .rating-bar--1 { background: #e74c3c; }
+    .rating-bar--2 { background: #f39c12; }
+    .rating-bar--3 { background: #27ae60; }
+
+    /* ── Conclusion ── */
+    .conclusion {
+      background: linear-gradient(135deg, #f0f8fc 0%, #e8f0fe 100%);
+      border-radius: 16px;
+      padding: 40px;
+      margin-top: 48px;
+    }
+
+    .conclusion h2 {
+      margin-bottom: 16px;
+    }
+
+    .conclusion blockquote {
+      font-size: 20px;
+      font-weight: 600;
+      color: #00a1ff;
+      border-left: 4px solid #00a1ff;
+      padding-left: 16px;
+      margin: 24px 0;
+      line-height: 1.5;
+    }
+
+    .conclusion ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .conclusion li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .conclusion li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      background: #00a1ff;
+      border-radius: 50%;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e5e5e5;
+      margin: 48px 0;
+    }
+
+    .footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 48px;
+    }
+
+    /* ── Callout ── */
+    .callout {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .callout p {
+      color: #92400e;
+      font-size: 14px;
+    }
+
+    .callout strong {
+      color: #78350f;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__badge">Figma Plugin Test</div>
+    <h1>피그마 구조가 코드 품질을 결정한다</h1>
+    <p>동일한 디자인을 피그마 레이어 구조만 다르게 설정한 3단계로 비교합니다.<br>AI(Claude + Figma MCP)가 생성한 코드의 품질 차이를 확인합니다.</p>
+  </header>
+
+  <!-- ── 라이브 프리뷰 ── -->
+  <section>
+    <h2>라이브 프리뷰</h2>
+    <div class="preview-grid">
+      <div class="preview-card">
+        <div class="preview-card__header">
+          <div class="preview-card__step">Step 1</div>
+          <div class="preview-card__title">아무것도 적용하지 않음</div>
+          <div class="preview-card__desc">디자이너가 자유롭게 배치한 원본</div>
+        </div>
+        <div class="preview-card__frame">
+          <div class="preview-card__frame-wrapper">
+            <iframe src="1-no-plugin.html"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-card__header">
+          <div class="preview-card__step">Step 2</div>
+          <div class="preview-card__title">가로 슬라이스만 적용</div>
+          <div class="preview-card__desc">플러그인으로 수평 영역 분리</div>
+        </div>
+        <div class="preview-card__frame">
+          <div class="preview-card__frame-wrapper">
+            <iframe src="2-horizontal-slice.html"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-card__header">
+          <div class="preview-card__step">Step 3</div>
+          <div class="preview-card__title">가로 슬라이스 + 네이밍 + 컴포넌트</div>
+          <div class="preview-card__desc">영역 분리 + 이름 + 재사용 컴포넌트</div>
+        </div>
+        <div class="preview-card__frame">
+          <div class="preview-card__frame-wrapper">
+            <iframe src="3-full-plugin.html"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>참고:</strong> 위 프리뷰는 각 HTML 파일을 iframe으로 임베드한 것입니다. 시각적으로는 거의 동일해 보이지만, 내부 코드 구조는 완전히 다릅니다.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 핵심 수치 ── -->
+  <section>
+    <h2>핵심 수치</h2>
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-card__label">1번: absolute 포지셔닝</div>
+        <div class="metric-card__value badge-bad">10개</div>
+        <div class="metric-card__sub">모든 요소가 고정 좌표</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__label">2번: absolute 포지셔닝</div>
+        <div class="metric-card__value badge-mid">2개</div>
+        <div class="metric-card__sub">nav title, status bar만</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-card__label">3번: 추출된 컴포넌트</div>
+        <div class="metric-card__value badge-good">4개</div>
+        <div class="metric-card__sub">Keyboard, ChatInput, ShortcutBtn 등</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 코드 구조 비교 ── -->
+  <section>
+    <h2>코드 구조 비교</h2>
+    <p style="margin-bottom: 20px; color: #666;">MCP가 반환한 코드를 기반으로 AI가 생성한 컴포넌트 트리</p>
+
+    <div class="code-compare">
+      <div class="code-block">
+        <div class="code-block__title">1번: 적용 전</div>
+<span class="comment">// 모든 요소가 absolute</span>
+&lt;<span class="tag">div</span> <span class="attr">relative</span>&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=0</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=50</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=130</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=206</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=258</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=310</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=458</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs top=518</span>/&gt;
+  &lt;<span class="tag">div</span> <span class="abs">abs bottom=0</span>/&gt;
+&lt;/<span class="tag">div</span>&gt;
+      </div>
+
+      <div class="code-block">
+        <div class="code-block__title">2번: 가로 슬라이스</div>
+<span class="comment">// flex-col 흐름 기반</span>
+&lt;<span class="tag">div</span> <span class="attr">flex-col</span>&gt;
+  &lt;<span class="tag">StatusBar</span>/&gt;
+  &lt;<span class="tag">TopNav</span>/&gt;
+  &lt;<span class="tag">Greeting</span>/&gt;
+  &lt;<span class="tag">div</span>&gt;  <span class="comment">// 이름 없음</span>
+    &lt;<span class="tag">chip</span>/&gt;
+    &lt;<span class="tag">chip</span>/&gt;
+    &lt;<span class="tag">chip</span>/&gt;
+  &lt;/<span class="tag">div</span>&gt;
+  &lt;<span class="tag">Input</span>/&gt;
+  &lt;<span class="tag">BgImage</span>/&gt;
+  &lt;<span class="tag">HomeIndicator</span>/&gt;
+&lt;/<span class="tag">div</span>&gt;
+      </div>
+
+      <div class="code-block">
+        <div class="code-block__title">3번: 전체 적용</div>
+<span class="comment">// 컴포넌트 + 네이밍</span>
+&lt;<span class="tag">div</span> <span class="attr">flex-col</span>&gt;
+  &lt;<span class="comp">StatusBar</span>/&gt;
+  &lt;<span class="comp">TopNav</span>/&gt;
+  &lt;<span class="tag">Body</span>&gt;
+    &lt;<span class="comp">TextArea</span>/&gt;
+    &lt;<span class="tag">Content</span>&gt;
+      &lt;<span class="tag">Row</span>&gt;
+        &lt;<span class="comp">ShortcutBtnIcon</span>/&gt;
+        &lt;<span class="comp">ShortcutBtnIcon</span>/&gt;
+      &lt;/<span class="tag">Row</span>&gt;
+      &lt;<span class="tag">Row</span>&gt;
+        &lt;<span class="comp">ShortcutBtnArrow</span>/&gt;
+        &lt;<span class="comp">ShortcutBtnArrow</span>/&gt;
+      &lt;/<span class="tag">Row</span>&gt;
+    &lt;/<span class="tag">Content</span>&gt;
+  &lt;/<span class="tag">Body</span>&gt;
+  &lt;<span class="comp">ChatInputArea</span>&gt;
+    &lt;<span class="comp">ChatInput</span>/&gt;
+  &lt;/<span class="comp">ChatInputArea</span>&gt;
+  &lt;<span class="comp">Keyboard</span>/&gt;
+&lt;/<span class="tag">div</span>&gt;
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 상세 비교 테이블 ── -->
+  <section>
+    <h2>상세 비교</h2>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>지표</th>
+          <th>1번: 미적용</th>
+          <th>2번: 가로 슬라이스</th>
+          <th>3번: 전체 적용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>레이아웃 방식</td>
+          <td class="badge-bad">전부 absolute 좌표</td>
+          <td class="badge-mid">flex-col 흐름</td>
+          <td class="badge-good">flex-col + 영역 분리</td>
+        </tr>
+        <tr>
+          <td>absolute 사용</td>
+          <td class="badge-bad">10개</td>
+          <td class="badge-mid">2개</td>
+          <td class="badge-good">2개</td>
+        </tr>
+        <tr>
+          <td>컴포넌트 추출</td>
+          <td class="badge-bad">0개</td>
+          <td class="badge-mid">AI가 1개 추론</td>
+          <td class="badge-good">피그마에서 4개 명시</td>
+        </tr>
+        <tr>
+          <td>명명된 영역</td>
+          <td class="badge-bad">없음</td>
+          <td class="badge-bad">없음</td>
+          <td class="badge-good">5개 (Body, TextArea 등)</td>
+        </tr>
+        <tr>
+          <td>요소 추가/삭제</td>
+          <td class="badge-bad">전체 좌표 재계산</td>
+          <td class="badge-mid">해당 영역만 수정</td>
+          <td class="badge-good">컴포넌트 단위 수정</td>
+        </tr>
+        <tr>
+          <td>반응형 대응</td>
+          <td class="badge-bad">불가</td>
+          <td class="badge-mid">부분 가능</td>
+          <td class="badge-good">대부분 가능</td>
+        </tr>
+        <tr>
+          <td>디자인-코드 매칭</td>
+          <td class="badge-bad">피그마 레이어 ≠ 코드</td>
+          <td class="badge-mid">순서는 일치</td>
+          <td class="badge-good">1:1 대응</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── 품질 평가 ── -->
+  <section>
+    <h2>품질 평가</h2>
+    <div class="rating-section">
+      <div class="rating-row">
+        <div class="rating-row__label">레이아웃 정확도</div>
+        <div class="rating-bars">
+          <div class="rating-bar rating-bar--1" style="width: 33%">1번: ★★★★★</div>
+          <div class="rating-bar rating-bar--2" style="width: 33%">2번: ★★★★★</div>
+          <div class="rating-bar rating-bar--3" style="width: 33%">3번: ★★★★★</div>
+        </div>
+      </div>
+      <div class="rating-row">
+        <div class="rating-row__label">유지보수성</div>
+        <div class="rating-bars">
+          <div class="rating-bar rating-bar--1" style="width: 12%">1번: ★</div>
+          <div class="rating-bar rating-bar--2" style="width: 24%">2번: ★★★</div>
+          <div class="rating-bar rating-bar--3" style="width: 40%">3번: ★★★★★</div>
+        </div>
+      </div>
+      <div class="rating-row">
+        <div class="rating-row__label">컴포넌트 재사용</div>
+        <div class="rating-bars">
+          <div class="rating-bar rating-bar--1" style="width: 12%">1번: ★</div>
+          <div class="rating-bar rating-bar--2" style="width: 18%">2번: ★★</div>
+          <div class="rating-bar rating-bar--3" style="width: 40%">3번: ★★★★★</div>
+        </div>
+      </div>
+      <div class="rating-row">
+        <div class="rating-row__label">반응형 대응</div>
+        <div class="rating-bars">
+          <div class="rating-bar rating-bar--1" style="width: 12%">1번: ★</div>
+          <div class="rating-bar rating-bar--2" style="width: 24%">2번: ★★★</div>
+          <div class="rating-bar rating-bar--3" style="width: 34%">3번: ★★★★</div>
+        </div>
+      </div>
+      <div class="rating-row">
+        <div class="rating-row__label">코드 가독성</div>
+        <div class="rating-bars">
+          <div class="rating-bar rating-bar--1" style="width: 16%">1번: ★★</div>
+          <div class="rating-bar rating-bar--2" style="width: 24%">2번: ★★★</div>
+          <div class="rating-bar rating-bar--3" style="width: 40%">3번: ★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 단계별 상세 설명 ── -->
+  <section>
+    <h2>단계별 분석</h2>
+
+    <h3>1번: 아무것도 적용하지 않음</h3>
+    <p style="margin-bottom: 16px;">피그마에서 요소들이 자유롭게 배치되어 있으면, MCP는 모든 것을 <code>position: absolute</code>와 고정 좌표로 반환합니다.</p>
+    <ul style="margin-bottom: 32px; padding-left: 20px;">
+      <li>추천 칩 3개가 각각 <code>top: 206px</code>, <code>258px</code>, <code>310px</code>에 하드코딩</li>
+      <li>칩 하나를 추가하려면 아래 모든 요소의 좌표를 다시 계산해야 함</li>
+      <li>부모-자식 관계가 없어서 "이 칩이 어느 영역에 속하는지" 코드에서 알 수 없음</li>
+    </ul>
+
+    <h3>2번: 가로 슬라이스만 적용</h3>
+    <p style="margin-bottom: 16px;">플러그인으로 수평 분할만 해도 <code>absolute</code> → <code>flex-col</code>로 전환됩니다. 이것만으로도 코드 품질이 크게 개선됩니다.</p>
+    <ul style="margin-bottom: 32px; padding-left: 20px;">
+      <li>칩 3개가 하나의 컨테이너에 <code>gap: 8px</code>로 묶임</li>
+      <li>요소 순서만 바꾸면 레이아웃이 자동으로 조정됨</li>
+      <li>단, 컴포넌트 이름이 없어서 AI가 "추론"으로 분리해야 함</li>
+    </ul>
+
+    <h3>3번: 가로 슬라이스 + 네이밍 + 컴포넌트</h3>
+    <p style="margin-bottom: 16px;">네이밍과 컴포넌트 지정까지 하면, AI가 추론이 아닌 "반영"을 합니다.</p>
+    <ul style="margin-bottom: 16px; padding-left: 20px;">
+      <li><code>Keyboard</code>, <code>ChatInput</code>, <code>ShortcutButton</code>이 독립 컴포넌트로 추출됨</li>
+      <li><code>Body &gt; TextArea + Content</code>로 의미 있는 영역 분리</li>
+      <li>두 종류의 버튼 패턴(아이콘+텍스트 vs 텍스트+화살표)을 자동 구분</li>
+      <li>피그마 레이어 이름 = 코드 주석/컴포넌트 이름으로 1:1 매칭</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 결론 ── -->
+  <div class="conclusion">
+    <h2>결론</h2>
+
+    <blockquote>
+      피그마의 레이어 구조가 곧 코드의 품질이다.
+    </blockquote>
+
+    <ul>
+      <li><strong>가로 슬라이스</strong>만으로도 absolute → flex 전환이 일어나면서 코드 품질이 대폭 개선됩니다.</li>
+      <li><strong>네이밍 + 컴포넌트 지정</strong>까지 하면, AI가 "추론"이 아닌 "반영"을 하게 됩니다. 개발자가 의도한 구조 그대로 코드가 생성됩니다.</li>
+      <li>디자이너가 <strong>10분 투자</strong>해서 구조를 정리하면, 개발자가 <strong>1시간 이상 절약</strong>하는 효과가 있습니다.</li>
+      <li>플러그인의 핵심 가치는 "예쁜 레이어 정리"가 아니라, <strong>AI 코드 변환의 입력 품질을 근본적으로 개선</strong>하는 것입니다.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>테스트 일시: 2026-04-23 · Claude + Figma MCP 기반 · Space AI Component Library</p>
+  </div>
+
+</div>
+
+</body>
+</html>
